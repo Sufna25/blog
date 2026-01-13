@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The All Posts</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display">
+
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+
+        <!-- MAIN LAYOUT -->
+        <div class="layout-container flex flex-col flex-1 px-4 md:px-10 lg:px-20 xl:px-40 py-5">
+            <div class="layout-content-container flex flex-col flex-1 max-w-6xl w-full mx-auto">
+
+                <!-- HEADER -->
+                <header class="flex items-center justify-between border-b border-border-light dark:border-border-dark px-4 sm:px-10 py-3">
+                    <div class="flex items-center gap-4 text-text-light dark:text-text-dark">
+                        <div class="text-primary text-xl font-bold">🧵</div>
+                        <h2 class="text-lg font-bold">The Style Files</h2>
+                    </div>
+
+                    <div class="hidden md:flex flex-1 justify-end gap-8">
+
+                        <!-- ALWAYS SHOW HOME -->
+                        <a href="{% url 'home' %}"
+                           class="text-sm font-medium hover:text-primary transition">
+                            Home
+                        </a>
+
+                       
+                        {% if request.session.is_admin %}
+                            <!-- ADMIN ONLY -->
+                            <a href="{% url 'user_list' %}"
+                               class="px-4 py-2 bg-blue-600 text-white rounded-lg font-bold hover:bg-opacity-90 transition">
+                               User List
+                            </a>
+
+                        {% else %}
+                            <!-- NORMAL USER ONLY -->
+                            <a href="{% url 'add_blog' %}"
+                               class="px-4 py-2 bg-red-500 text-white rounded-lg font-bold hover:bg-opacity-90 transition">
+                               Add Blog
+                            </a>
+
+                            <a href="{% url 'post_list' %}"
+                               class="px-4 py-2 bg-pink-600 text-white rounded-lg font-bold hover:bg-opacity-90 transition">
+                               Post List
+                            </a>
+                        {% endif %}
+
+                        <!-- ALWAYS SHOW LOGOUT -->
+                        <a href="{% url 'logout' %}"
+                           class="px-4 py-2 bg-gray-900 text-white rounded-lg font-bold hover:bg-opacity-90 transition">
+                           Logout
+                        </a>
+
+                    </div>
+                </header>
+                
+
+                <!-- PAGE HEADING -->
+                <main class="flex flex-col gap-8 py-8">
+                    <h1 class="text-text-light dark:text-text-dark text-4xl font-black px-4">
+                        Latest From The Blog
+                    </h1>
+
+                    <!-- BLOG GRID -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 px-4">
+                        {% for blog in blogs %}
+                        <article class="flex flex-col gap-4 bg-white rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden border">
+
+                            <a href="{% url 'blog_detail' blog.id %}">
+                                <div class="w-full bg-center bg-cover aspect-[4/3]"
+                                    style="background-image: url('{{ blog.image.url }}');">
+                                </div>
+                            </a>
+
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="text-xl font-bold mb-2">{{ blog.title }}</h3>
+
+                                <p class="text-sm text-gray-600 flex-grow">
+                                    {{ blog.content|truncatewords:20 }}
+                                </p>
+
+                                <a href="{% url 'blog_detail' blog.id %}" class="font-bold hover:underline">
+                                    Read More
+                                </a>
+                            </div>
+
+                        </article>
+                        {% endfor %}
+                    </div>
+                </main>
+
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="flex flex-col gap-6 px-5 py-10 text-center border-t border-border-light dark:border-border-dark">
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#" class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition">Home</a>
+                <a href="#" class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition">About</a>
+                <a href="#" class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition">Contact</a>
+                <a href="#" class="text-text-muted-light dark:text-text-muted-dark hover:text-primary transition">Privacy Policy</a>
+            </div>
+
+            <p class="text-text-muted-light dark:text-text-muted-dark text-sm">© 2025 The Style Files. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+</body>
+
+</html>

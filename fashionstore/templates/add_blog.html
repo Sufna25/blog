@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create a New Post</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+
+<form method="POST" enctype="multipart/form-data"
+      class="max-w-3xl mx-auto p-10">
+    {% csrf_token %}
+
+    <h1 class="text-4xl font-black mb-8">Create a New Post</h1>
+
+    <!-- Title -->
+    <label>Post Title</label>
+    <input type="text" name="title"
+        value="{{ form.title.value|default:'' }}"
+        class="w-full h-14 p-4 border rounded-lg mb-2">
+    {{ form.title.errors }}
+
+    <!-- Image -->
+    <label>Featured Image</label>
+    <input type="file" name="image"
+        class="w-full p-4 border rounded-lg mb-2 bg-white">
+    {{ form.image.errors }}
+
+    <!-- Description -->
+    <label>Short Description</label>
+    <input type="text" name="description"
+        value="{{ form.description.value|default:'' }}"
+        class="w-full h-14 p-4 border rounded-lg mb-2">
+    {{ form.description.errors }}
+
+    <!-- Content -->
+    <label>Post Content</label>
+    <textarea name="content"
+        class="w-full min-h-60 p-4 border rounded-lg mb-2">{{ form.content.value|default:'' }}</textarea>
+    {{ form.content.errors }}
+
+    <div class="flex justify-center mt-6">
+    <button type="submit"
+       class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold">
+        Publish Post
+    </button>
+    </div>
+
+</form>
+
+</html>

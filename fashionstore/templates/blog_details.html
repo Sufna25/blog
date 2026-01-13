@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Fashionista Blog</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4256a",
+                        "background-light": "#f8f5f6",
+                        "background-dark": "#221016",
+                        "text-light": "#1c0d12",
+                        "text-dark": "#f8f5f6",
+                        "subtle-light": "#9c4965",
+                        "subtle-dark": "#b88a9d",
+                        "border-light": "#f4e7eb",
+                        "border-dark": "#3a252d",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Lora", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+    <div class="relative flex min-h-screen w-full flex-col">
+        <!-- Top Navigation Bar -->
+        <header
+            class="sticky top-0 z-10 w-full border-b border-border-light dark:border-border-dark bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+            <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+                <div class="flex items-center gap-4">
+                    <div class="size-6 text-primary">
+                        <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight">Fashionista</h2>
+                </div>
+                <nav class="hidden items-center gap-8 md:flex">
+                    <a class="text-sm font-medium hover:text-primary" href="{% url 'home' %}">Home</a>
+                    <a class="text-sm font-medium hover:text-primary" href="#">Categories</a>
+                    <a class="text-sm font-medium hover:text-primary" href="#">About</a>
+                </nav>
+                <button class="md:hidden">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </header>
+        <main class="flex flex-1 justify-center py-8 px-4 sm:px-6 lg:px-8">
+            <article class="flex w-full max-w-3xl flex-col gap-8">
+                <!-- Header Image -->
+                <div class="w-full overflow-hidden rounded-xl">
+                    <img class="h-auto w-full object-cover"
+                        data-alt="Stylish woman in a vibrant outfit posing outdoors."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLPQURbdnexJX27bZrote8EZE3B-O3CLXix1DH9LuUU-YML-a_Pd-5ajDEdnRf0NnCsAiLPvn9SYo7xaqH6O9lRQZDwWhQbvcfnPtKirUNr3EewKtgyxUi4_jiqMXGPnqk54NVjDKjOYnLYE8kScHLWKMib5h6JSnDqvrS1_lVO7p1JdABf7rNvQdA4GJLY8p3WfZrsQ1TLtXfKwyjNbrPgZfbG9wtwTUW5k8mIBXEIWyYD326kn-hG0X3ebavzVIM_4FfQQQxZh8" />
+                </div>
+                <!-- Post Header -->
+                <div class="flex flex-col gap-4 text-center">
+                    <h1 class="font-display text-4xl font-black tracking-tighter sm:text-5xl md:text-6xl">The Top 5
+                        Must-Have Accessories for Spring</h1>
+                    <p class="text-subtle-light dark:text-subtle-dark text-sm font-medium">By Amelia Rose • October 26,
+                        2023</p>
+                </div>
+                <!-- Main Content -->
+                <div
+                    class="prose prose-lg mx-auto max-w-none font-body text-text-light dark:text-text-dark dark:prose-invert prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
+                    <p>
+                        Welcome to the ultimate guide for spring fashion! As the flowers bloom and the weather warms up,
+                        it's time to refresh our wardrobes with the latest trends. This season is all about making a
+                        statement, and the right accessories can elevate any outfit from simple to stunning. We've
+                        curated a list of the top five must-have accessories that you'll be seeing everywhere this
+                        spring. Get ready to take notes and transform your look!
+                    </p>
+                    <h2>1. The Statement Sunglasses</h2>
+                    <p>
+                        Move over, classic aviators. This spring, it's all about bold, oversized sunglasses with
+                        geometric shapes and colorful lenses. Think retro-inspired cat-eyes or futuristic shield
+                        designs. Not only do they protect your eyes, but they also add an instant dose of cool to any
+                        look, whether you're wearing a simple t-shirt and jeans or a flowy sundress.
+                    </p>
+                    <figure>
+                        <img class="w-full rounded-lg"
+                            data-alt="Close-up of a person wearing stylish, modern sunglasses."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC55oA-A-_oycmPZWlBXz4pJdgpgmge5zOPjfk-dF8wiebmPD8SYMnsg1eNsUhaF_zfwkBxdailu4fjVt9_kdkm3IjanOGhRdtC_m-Ph1DDiz8n_3J_dQDXadn10QI2U4Vt0V_Qssxjfwx8fYSqvJddYONlDxXaMMADiCQX8cjKi_4FVWBVcb2_DzgHgTAKjMmoHdMjjecTImboLA9BtimloetJMb103DFGz2Ib3HME2ufUSxX2yBo2JMfrCcm1Ibq_Iz5DQNXbm14" />
+                        <figcaption class="text-center text-sm italic text-subtle-light dark:text-subtle-dark">Bold
+                            eyewear makes a powerful statement.</figcaption>
+                    </figure>
+                    <h2>2. Chunky Gold Jewelry</h2>
+                    <p>
+                        Delicate chains are taking a backseat to chunky, sculptural gold pieces. Layered necklaces,
+                        thick hoop earrings, and bold chain-link bracelets are the way to go. This trend adds a touch of
+                        luxury and sophistication, effortlessly elevating your everyday outfits. Don't be afraid to mix
+                        and match different textures and sizes for a personalized look.
+                    </p>
+                    <blockquote>
+                        <p>"Style is a way to say who you are without having to speak."</p>
+                        <cite>— Rachel Zoe</cite>
+                    </blockquote>
+                    <h2>3. The Woven Tote Bag</h2>
+                    <p>
+                        From straw to raffia, woven bags are the quintessential spring and summer accessory. This
+                        season, they come in more structured shapes and sizes, making them perfect for more than just a
+                        beach day. A chic woven tote is versatile enough to carry you from a weekend farmers' market to
+                        a casual brunch with friends.
+                    </p>
+                    <figure>
+                        <img class="w-full rounded-lg" data-alt="A person holding a fashionable woven tote bag."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuApXH4pU9UHzCXlyW0B2QieR1ErdcFI7oHfPvPHGA5uxD9PTnMr0Cs0TNMIA2Yf42BxrT9nCxvQ9DXB0rGiW76vmlFeuF5FwixG1jFRHwkkZiNdMX8NlbDVP-aGbwQAedRYz59YXqXXtyF3XrxmKQO5WW7XBHxIBrYekgdLarm7mrTnCjlpfPJIdncEicLqJoiq7Brz_V-UdEz7wyQiq36xRqNFBIv1Kz-Ud9tzCTUaYSWVBp8mWlAfGGTEXSlvfZUN2wb0Oj79TVE" />
+                        <figcaption class="text-center text-sm italic text-subtle-light dark:text-subtle-dark">A
+                            versatile woven bag is perfect for any spring outing.</figcaption>
+                    </figure>
+                    <h2>4. Silk Scarves</h2>
+                    <p>
+                        A silk scarf is perhaps the most versatile accessory you can own. Tie it around your neck for a
+                        classic Parisian vibe, wear it as a headband, wrap it around your wrist, or tie it to the handle
+                        of your handbag for a pop of color and pattern. The possibilities are endless, and it’s an easy
+                        way to incorporate prints into your wardrobe.
+                    </p>
+                    <h2>5. Platform Sandals</h2>
+                    <p>
+                        Get a lift this season with platform sandals. Whether they're espadrilles, flatforms, or chunky
+                        block heels, adding a little height is in. They're surprisingly comfortable and pair well with
+                        everything from wide-leg trousers to mini skirts, making them a practical and stylish choice for
+                        the warmer months.
+                    </p>
+                    <p>
+                        By incorporating these five key accessories, you can effortlessly update your style for the new
+                        season. Which trend are you most excited to try? Let us know in the comments below and don't
+                        forget to share this post with your fashion-forward friends!
+                    </p>
+                </div>
+                <!-- Social Share -->
+                <div class="flex flex-col items-center gap-4 border-t border-border-light dark:border-border-dark pt-8">
+                    <p class="text-sm font-semibold uppercase tracking-wider text-subtle-light dark:text-subtle-dark">
+                        Share this post</p>
+                    <div class="flex items-center gap-4">
+                        <a class="grid h-10 w-10 place-content-center rounded-full border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:bg-primary/20 hover:text-primary transition-colors"
+                            href="#">
+                            <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                                <path clip-rule="evenodd"
+                                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                    fill-rule="evenodd"></path>
+                            </svg>
+                        </a>
+                        <a class="grid h-10 w-10 place-content-center rounded-full border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:bg-primary/20 hover:text-primary transition-colors"
+                            href="#">
+                            <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
+                                </path>
+                            </svg>
+                        </a>
+                        <a class="grid h-10 w-10 place-content-center rounded-full border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:bg-primary/20 hover:text-primary transition-colors"
+                            href="#">
+                            <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                                <path clip-rule="evenodd"
+                                    d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                    fill-rule="evenodd"></path>
+                            </svg>
+                        </a>
+                        <a class="grid h-10 w-10 place-content-center rounded-full border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:bg-primary/20 hover:text-primary transition-colors"
+                            href="#">
+                            <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                                <path clip-rule="evenodd"
+                                    d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 9a.75.75 0 00-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 000-1.5h-3.75V9z"
+                                    fill-rule="evenodd"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </main>
+        <!-- Footer -->
+        <footer class="w-full border-t border-border-light dark:border-border-dark mt-16">
+            <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
+                <p class="text-sm text-subtle-light dark:text-subtle-dark">© 2024 Fashionista. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a class="text-subtle-light dark:text-subtle-dark hover:text-primary" href="#">
+                        <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
+                            </path>
+                        </svg>
+                    </a>
+                    <a class="text-subtle-light dark:text-subtle-dark hover:text-primary" href="#">
+                        <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path clip-rule="evenodd"
+                                d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.013-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.795 2.013 10.148 2 12.315 2zm-1.163 1.943c-1.044-.048-1.353-.06-3.81-.06-2.456 0-2.766.012-3.81.06-1.033.047-1.635.21-2.14.41a3.027 3.027 0 00-1.15 1.15c-.2.504-.363 1.107-.41 2.14-.047 1.044-.06 1.353-.06 3.81s.013 2.766.06 3.81c.047 1.033.21 1.635.41 2.14a3.027 3.027 0 001.15 1.15c.504.2 1.107.363 2.14.41 1.044.047 1.353.06 3.81.06 2.456 0 2.766-.012 3.81-.06 1.033-.047 1.635-.21 2.14-.41a3.027 3.027 0 001.15-1.15c.2-.504.363-1.107.41-2.14.047-1.044.06-1.353.06-3.81s-.013-2.766-.06-3.81c-.047-1.033-.21-1.635-.41-2.14a3.027 3.027 0 00-1.15-1.15c-.504-.2-1.107-.363-2.14-.41-1.044-.047-1.353-.06-3.81-.06h.001zM12 15a3 3 0 110-6 3 3 0 010 6zm0-8.25a5.25 5.25 0 100 10.5 5.25 5.25 0 000-10.5zM16.5 8.25a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-6">
+
+<h1 class="text-3xl font-bold mb-6 text-center">All Users</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    {% for user in users %}
+    <div class="bg-white shadow-md rounded-lg p-5 border border-gray-200">
+
+        <h2 class="text-xl font-semibold text-gray-800">
+            {{ user.username }}
+        </h2>
+
+        <p class="mt-2 text-gray-600">
+            <strong>Email:</strong> {{ user.email }}
+        </p>
+
+        <p class="mt-1 text-gray-600">
+            <strong>Phone:</strong> {{ user.phone }}
+        </p>
+
+        <div class="mt-4">
+            {% if user.is_blocked %}
+                <a href="{% url 'unblock_user' user.id %}"
+                   class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm">
+                    Unblock
+                </a>
+            {% else %}
+                <a href="{% url 'block_user' user.id %}"
+                   class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm">
+                    Block
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
